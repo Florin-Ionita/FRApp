@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  mobylab-app-db:
+    image: postgres:13.2-alpine
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - mobylab-app-db-vol:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./springbackend-main
+      dockerfile: Dockerfile
+    depends_on:
+      - mobylab-app-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://mobylab-app-db:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      MAILTRAP_USERNAME: ${MAILTRAP_USERNAME}
+      MAILTRAP_PASSWORD: ${MAILTRAP_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "8090:8090"
+
+  frontend:
+    build:
+      context: ./reactfrontend-main
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  mobylab-app-db-vol:

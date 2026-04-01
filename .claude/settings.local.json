@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /c/Users/Admin/Desktop/FRApp/reactfrontend-main -type d -not -path */node_modules/*)",
+      "Bash(/tmp/dir_structure.txt:*)",
+      "Read(//tmp/**)",
+      "Bash(./mvnw compile:*)",
+      "Bash(./mvnw clean:*)",
+      "Bash(grep -E '\\\\.\\(tsx|ts\\)$')",
+      "Bash(grep -r \"redirectToCompanies\\\\|redirectToProjects\\\\|redirectToDonations\\\\|redirectToFeedback\" reactfrontend-main/src/presentation --include=*.tsx)",
+      "Bash(find reactfrontend-main/src -name *Chart* -o -name *chart*)",
+      "Bash(grep -E '\\\\.\\(tsx\\)$')",
+      "Bash(npm install:*)",
+      "Bash(npm ls:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

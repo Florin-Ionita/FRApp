@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: project
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 1234
+  jpa:
+    properties:
+      hibernate:
+        default_schema: project
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show-sql: true
+        ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    validate-on-migrate: false
+    table: project_schema_version
+    baseline-version: 0
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: ${MAILTRAP_USERNAME:9c2541690bed96}
+    password: ${MAILTRAP_PASSWORD:4da351dab54536}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+vars:
+  security:
+    enable: true
+
+server:
+  port: 8090
+
+token:
+  ttl: 3600000
+  secret: "https://www.youtube.com/watch?v=VBUMYOYJISc"
+
+admin:
+  username: admin
+  email: admin@admin.com
+  password: admin
+
+
+
