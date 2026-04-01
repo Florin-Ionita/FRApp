@@ -24,7 +24,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - run: cd springbackend-main && chmod +x mvnw && ./mvnw verify -Dnet.bytebuddy.experimental=true
+      - run: cd springbackend-main && chmod +x mvnw && ./mvnw verify -Dnet.bytebuddy.experimental=true -Dspring.datasource.password=postgres
 
   frontend:
     runs-on: ubuntu-latest
